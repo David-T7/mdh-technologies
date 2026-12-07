@@ -280,7 +280,6 @@ const en: SiteCopy = {
     { label: "About", href: "/about" },
     { label: "Team", href: "/team" },
     { label: "Products", href: "/products" },
-    { label: "Services", href: "/services" },
     { label: "Contact", href: "/contact" },
   ],
   headerCta: { label: "Try ET Learning Hub", href: company.product.web, external: true },
@@ -691,8 +690,8 @@ const en: SiteCopy = {
 
   contact: {
     eyebrow: "Contact",
-    headline: "Let's build something that works.",
-    intro: "Tell us what you're working on.",
+    headline: "Talk to us about ET Learning Hub.",
+    intro: "Schools, parents, students and partners: we'd like to hear from you.",
     form: {
       name: "Name",
       email: "Email",
@@ -743,18 +742,15 @@ const en: SiteCopy = {
           { label: "Office", value: company.address.short },
           { label: "Founders", value: "Mhreteabe Tesfaye, Dawit Tesfaye and Hemen Tesfaye" },
           { label: "Product", value: "ET Learning Hub — beta, live now" },
-          {
-            label: "Services",
-            value: "Custom software, ERP & school systems and practical AI",
-          },
+          { label: "What we build", value: "ET Learning Hub, an AI tutor for Ethiopian students" },
           { label: "Contact", value: company.infoEmail },
         ],
       },
       cta: {
-        heading: "Want to build something with us?",
-        body: "Whether you have a project in mind or just want to talk through an idea, we'd like to hear from you.",
-        primary: { label: "Get in touch", href: "/contact" },
-        secondary: { label: "See our services", href: "/services" },
+        heading: "See what we're building.",
+        body: "ET Learning Hub is live now. Try it, or tell us how it could help your school.",
+        primary: { label: "See the product", href: "/products" },
+        secondary: { label: "Get in touch", href: "/contact" },
       },
     },
     products: {
