@@ -7,7 +7,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/about",
     "/team",
     "/products",
-    "/services",
     "/contact",
     ...site.team.members.map((m) => `/team/${m.slug}`),
   ];

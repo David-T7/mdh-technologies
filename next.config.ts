@@ -6,6 +6,9 @@ const nextConfig: NextConfig = {
   partialPrefetching: true,
   // Let the dev server accept HMR/asset requests when the site is opened via 127.0.0.1
   allowedDevOrigins: ["127.0.0.1"],
+  async redirects() {
+    return [{ source: "/services", destination: "/products", permanent: true }];
+  },
   turbopack: {
     // Pin the root to this project (a stray package-lock.json in the home folder confused auto-detection)
     root: path.join(__dirname),
