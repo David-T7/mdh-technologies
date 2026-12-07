@@ -30,7 +30,7 @@ export function Hero() {
           id="hero-title"
           className="display rise-move mt-auto pt-16 text-[3.5rem] leading-[0.94] sm:text-[4.6rem] md:text-[7rem] xl:text-[9.4rem] wide:text-[10.5rem]"
         >
-          <span className="block text-balance">{h.headline}</span>
+          <span className="block text-balance">{h.headline}</span>{" "}
           <span className="block italic text-highlight">{h.headlineEmphasis}</span>
         </h1>
 
@@ -42,7 +42,7 @@ export function Hero() {
             <Button href={h.primaryCta.href} external>
               {h.primaryCta.label}
             </Button>
-            <Button href={h.secondaryCta.href} variant="line">
+            <Button href={h.secondaryCta.href} external={h.secondaryCta.external} variant="line">
               {h.secondaryCta.label}
             </Button>
           </div>
