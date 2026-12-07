@@ -4,7 +4,6 @@ import {
   Hero,
   HowWeWork,
   InsideProduct,
-  ServicesTeaser,
   TeamSection,
   WhyWeExist,
 } from "@/components/sections";
@@ -18,7 +17,6 @@ export default function Home() {
       <WhyWeExist />
       <HowWeWork />
       <TeamSection />
-      <ServicesTeaser />
       <Contact />
     </>
   );
