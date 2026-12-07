@@ -288,15 +288,16 @@ const en: SiteCopy = {
     eyebrow: "mdh technologies",
     /*
      * Headline options (brief asks for three; the first is in use):
-     *  1. "Life doesn't have to be this hard."
+     *  0. "An AI tutor for every Ethiopian student." (in use — product-first)
+     *  1. "Life doesn't have to be this hard." (kept as the first belief)
      *  2. "Systems that work, so life can be easier."
      *  3. "We make things work better — because life doesn't have to be this hard."
      */
-    headline: "Life doesn't have to be",
-    headlineEmphasis: "this hard.",
-    body: "MDH Technologies is an Ethiopian technology company building software that makes systems work better — including ET Learning Hub, the Ethiopian textbook made interactive.",
+    headline: "An AI tutor for every",
+    headlineEmphasis: "Ethiopian student.",
+    body: "ET Learning Hub turns the Ethiopian textbook into interactive lessons with an AI tutor — Grades 1–12, in English, Amharic and Afaan Oromoo, right inside Telegram. Built by MDH Technologies in Addis Ababa.",
     primaryCta: { label: "Try ET Learning Hub", href: company.product.telegram, external: true },
-    secondaryCta: { label: "Work with us", href: "/contact" },
+    secondaryCta: { label: "See how it works", href: "#product-title" },
     scrollLabel: "Scroll",
   },
 
@@ -395,13 +396,6 @@ const en: SiteCopy = {
       },
       {
         number: "03",
-        title: "Networking & IT infrastructure",
-        summary: "Office networks, setup and ongoing support.",
-        detail:
-          "Office networks, device setup and ongoing support. We set things up properly and stay on hand afterwards, so the basics keep working and your team can get on with their work.",
-      },
-      {
-        number: "04",
         title: "Practical AI",
         summary:
           "Tutors, document reading (including Amharic OCR) and automation that save real time.",
@@ -749,7 +743,7 @@ const en: SiteCopy = {
           { label: "Product", value: "ET Learning Hub — beta, live now" },
           {
             label: "Services",
-            value: "Custom software, ERP & school systems, networking and practical AI",
+            value: "Custom software, ERP & school systems and practical AI",
           },
           { label: "Contact", value: company.infoEmail },
         ],
@@ -850,7 +844,7 @@ const en: SiteCopy = {
     services: {
       title: "Services",
       description:
-        "Custom software, ERP and school systems, networking and IT infrastructure, and practical AI for Ethiopian organisations.",
+        "Custom software, ERP and school systems, and practical AI for Ethiopian organisations.",
       heading: "Software and systems that fit how you work.",
       intro:
         "We bring the same approach we use on our own products to yours: start simple, build in modular parts, and design for Ethiopian conditions from day one.",

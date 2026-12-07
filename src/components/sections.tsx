@@ -204,6 +204,30 @@ export function Services() {
   );
 }
 
+/** Home page: services kept to one short band so the page stays on ET Learning Hub. */
+export function ServicesTeaser() {
+  const s = site.services;
+  return (
+    <section aria-labelledby="services-teaser-title" className="border-t border-line py-16 md:py-20">
+      <div className="wrap grid gap-6 md:grid-cols-12 md:items-baseline">
+        <div className="md:col-span-5">
+          <p className="eyebrow">{s.eyebrow}</p>
+          <h2 id="services-teaser-title" className="display mt-4 text-[2rem] md:text-[2.6rem]">
+            {s.heading}
+          </h2>
+        </div>
+        <p className="max-w-[52ch] text-lg leading-relaxed text-muted md:col-span-6 md:col-start-7">
+          {s.items.map((i) => i.title).join(" · ")}.{" "}
+          <Link href="/services" className="group inline-flex items-center gap-2 font-medium text-fg">
+            <span className="u-link">{s.cta}</span>
+            <Arrow />
+          </Link>
+        </p>
+      </div>
+    </section>
+  );
+}
+
 /** /services — every service expanded to a paragraph. */
 export function ServicesDetailed() {
   const s = site.services;
