@@ -35,6 +35,16 @@ export function Footer() {
             <ul className="space-y-1 text-ink-muted">
               <li>
                 <a
+                  href={company.product.web}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="u-link inline-block py-1.5 hover:text-ink-fg"
+                >
+                  Web app
+                </a>
+              </li>
+              <li>
+                <a
                   href={company.product.telegram}
                   target="_blank"
                   rel="noopener noreferrer"

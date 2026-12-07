@@ -57,7 +57,7 @@ const organizationJsonLd = {
     itemOffered: {
       "@type": "SoftwareApplication",
       name: site.product.name,
-      url: company.product.telegram,
+      url: company.product.web,
       applicationCategory: "EducationalApplication",
     },
   },
