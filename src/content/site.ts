@@ -262,6 +262,7 @@ export const company = {
   },
   product: {
     telegram: "https://t.me/etlearninghub_bot",
+    web: "https://etlearninghub.adonay.tech",
   },
   openItems: {
     domain: "Final domain — mdhtechnologies.com is a placeholder",
@@ -282,7 +283,7 @@ const en: SiteCopy = {
     { label: "Services", href: "/services" },
     { label: "Contact", href: "/contact" },
   ],
-  headerCta: { label: "Try ET Learning Hub", href: company.product.telegram, external: true },
+  headerCta: { label: "Try ET Learning Hub", href: company.product.web, external: true },
 
   hero: {
     eyebrow: "mdh technologies",
@@ -295,9 +296,9 @@ const en: SiteCopy = {
      */
     headline: "An AI tutor for every",
     headlineEmphasis: "Ethiopian student.",
-    body: "ET Learning Hub turns the Ethiopian textbook into interactive lessons with an AI tutor — Grades 1–12, in English, Amharic and Afaan Oromoo, right inside Telegram. Built by MDH Technologies in Addis Ababa.",
-    primaryCta: { label: "Try ET Learning Hub", href: company.product.telegram, external: true },
-    secondaryCta: { label: "See how it works", href: "#product-title" },
+    body: "ET Learning Hub turns the Ethiopian textbook into interactive lessons with an AI tutor — Grades 1–12, in English, Amharic and Afaan Oromoo, in your browser or inside Telegram. Built by MDH Technologies in Addis Ababa.",
+    primaryCta: { label: "Try it in your browser", href: company.product.web, external: true },
+    secondaryCta: { label: "Open in Telegram", href: company.product.telegram, external: true },
     scrollLabel: "Scroll",
   },
 
@@ -322,6 +323,7 @@ const en: SiteCopy = {
     principle:
       "We want students to learn independently — not to keep them on the platform for its own sake.",
     ctas: [
+      { label: "Try it in your browser", href: company.product.web, external: true },
       { label: "Open in Telegram", href: company.product.telegram, external: true },
     ],
     heroScreenshot: "/products/etlh-telegram.png",
@@ -365,7 +367,7 @@ const en: SiteCopy = {
       },
       {
         title: "No install needed.",
-        body: "Opens straight inside Telegram.",
+        body: "Opens in any web browser or straight inside Telegram.",
         screenshot: "/products/etlh-telegram.png",
         screenshotAlt: "ET Learning Hub running as a Telegram mini app",
       },
@@ -837,8 +839,9 @@ const en: SiteCopy = {
       },
       cta: {
         heading: "Try it today.",
-        body: "Open ET Learning Hub in Telegram and start with the free first unit of any subject.",
-        primary: { label: "Open in Telegram", href: company.product.telegram, external: true },
+        body: "Open ET Learning Hub in your browser or in Telegram, and start with the free first unit of any subject.",
+        primary: { label: "Try it in your browser", href: company.product.web, external: true },
+        secondary: { label: "Open in Telegram", href: company.product.telegram, external: true },
       },
     },
     services: {
