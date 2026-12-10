@@ -1,21 +1,20 @@
 import type { Metadata, Viewport } from "next";
 import "./globals.css";
 import { fontVariables } from "@/lib/fonts";
-import { Header } from "@/components/Header";
+import { COLORS } from "@/lib/brand";
+import { Dock } from "@/components/Dock";
+import { SiteLogo } from "@/components/SiteLogo";
+import { sceneChoiceScript } from "@/components/home/SceneMount";
 import { Footer } from "@/components/Footer";
-import { MotionProvider } from "@/components/Reveal";
-import { BackToTop } from "@/components/BackToTop";
-import { Interactions } from "@/components/Interactions";
-import { themeColors, themeScript } from "@/lib/theme";
 import { company, site } from "@/content/site";
 
-const description = site.hero.body;
+const description = site.meta.home.description;
 
 export const metadata: Metadata = {
   metadataBase: new URL(company.url),
   title: {
-    default: `${company.name} — Life doesn't have to be this hard`,
-    template: `%s — ${company.name}`,
+    default: site.meta.home.title,
+    template: `%s | ${company.name}`,
   },
   description,
   applicationName: company.name,
@@ -32,8 +31,9 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: themeColors.light,
-  colorScheme: "light dark",
+  // One theme. The browser bar matches the blue hero (Abay Blue).
+  themeColor: COLORS.abayBlue,
+  colorScheme: "light",
 };
 
 const organizationJsonLd = {
@@ -42,7 +42,7 @@ const organizationJsonLd = {
   name: company.name,
   legalName: company.legalName,
   url: company.url,
-  logo: `${company.url}/apple-icon`,
+  logo: `${company.url}/brand/app-icon-blue.png`,
   email: company.infoEmail,
   telephone: company.phone.replace(/\s/g, ""),
   address: {
@@ -51,12 +51,12 @@ const organizationJsonLd = {
     addressLocality: company.address.city,
     addressCountry: company.address.country,
   },
-  founder: site.team.members.map((m) => ({ "@type": "Person", name: m.name })),
+  founder: site.company.members.map((m) => ({ "@type": "Person", name: m.name })),
   makesOffer: {
     "@type": "Offer",
     itemOffered: {
       "@type": "SoftwareApplication",
-      name: site.product.name,
+      name: "ET Learning Hub",
       url: company.product.web,
       applicationCategory: "EducationalApplication",
     },
@@ -65,24 +65,28 @@ const organizationJsonLd = {
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" data-theme="light" className={fontVariables} suppressHydrationWarning>
+    <html lang="en" className={fontVariables} suppressHydrationWarning>
       <head>
-        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+        {/* Decide 3D or the flat stair before the first paint */}
+        <script dangerouslySetInnerHTML={{ __html: sceneChoiceScript }} />
       </head>
       <body className="min-h-dvh">
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationJsonLd) }}
         />
-        <MotionProvider>
-          <Header />
+                  <a
+            href="#main"
+            className="btn btn-white sr-only z-[60] focus:not-sr-only focus:fixed focus:left-4 focus:top-4"
+          >
+            {site.ui.skipToContent}
+          </a>
+          <SiteLogo />
           <main id="main" tabIndex={-1} className="outline-none">
             {children}
           </main>
           <Footer />
-          <BackToTop />
-          <Interactions />
-        </MotionProvider>
+          <Dock />
       </body>
     </html>
   );

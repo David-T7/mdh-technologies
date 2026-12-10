@@ -1,18 +1,10 @@
-import { existsSync } from "node:fs";
-import { join } from "node:path";
-
-const extensions = ["jpg", "jpeg", "png", "webp"];
-
 /**
- * Finds a founder portrait in /public/team/<slug>.(jpg|jpeg|png|webp).
- * Drop the photo in with that name and it appears everywhere — no code change.
- * Server-only (reads the filesystem); returns null when there is no file yet.
+ * Founder photos in /public/team, used as they are: never enlarged past their
+ * own size (width and height here are the files' real pixels). Metadata has
+ * been stripped from each file. A founder without an entry shows initials.
  */
-export function portraitFor(slug: string): string | null {
-  for (const ext of extensions) {
-    if (existsSync(join(process.cwd(), "public", "team", `${slug}.${ext}`))) {
-      return `/team/${slug}.${ext}`;
-    }
-  }
-  return null;
-}
+export const portraits: Record<string, { src: string; width: number; height: number }> = {
+  mhreteabe: { src: "/team/mhreteabe.jpg", width: 285, height: 285 },
+  dawit: { src: "/team/dawit-portrait.jpg", width: 300, height: 300 },
+  hemen: { src: "/team/hemen.jpg", width: 443, height: 554 },
+};
