@@ -2,17 +2,15 @@ import { readFile } from "node:fs/promises";
 import { join } from "node:path";
 import { ImageResponse } from "next/og";
 import { site } from "@/content/site";
-import { LOGO_MARK_PATH, LOGO_VIEWBOX, LOGO_WORD_PATH } from "@/lib/brand";
+import { COLORS, LOGO_HORIZONTAL, SYMBOL } from "@/lib/brand";
 
-export const alt = "MDH Technologies — Life doesn't have to be this hard.";
+export const alt = `MDH Technologies — ${site.home.opening.headline} ET Learning Hub, Kindergarten to Grade 12.`;
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
+/** Social preview: white and lime on blue (guideline p. 7, first choice). */
 export default async function OpengraphImage() {
-  const [serif, serifItalic] = await Promise.all([
-    readFile(join(process.cwd(), "src/fonts/og-serif.woff")),
-    readFile(join(process.cwd(), "src/fonts/og-serif-italic.woff")),
-  ]);
+  const sora = await readFile(join(process.cwd(), "src/fonts/sora-latin-700-normal.woff"));
 
   return new ImageResponse(
     (
@@ -21,33 +19,37 @@ export default async function OpengraphImage() {
           width: "100%",
           height: "100%",
           display: "flex",
-          flexDirection: "column",
-          justifyContent: "space-between",
-          background: "#0b0b0c",
-          color: "#f2efe8",
+          background: COLORS.abayBlue,
+          color: COLORS.white,
           padding: "72px 80px",
-          fontFamily: "Serif",
+          fontFamily: "Sora",
         }}
       >
-        <svg width={286} height={60} viewBox={LOGO_VIEWBOX}>
-          <path d={LOGO_MARK_PATH} fill="#f2efe8" />
-          <path d={LOGO_WORD_PATH} fill="#f2efe8" />
-        </svg>
-        <div style={{ display: "flex", flexDirection: "column", fontSize: 104, lineHeight: 1 }}>
-          <span>{site.hero.headline}</span>
-          <span style={{ color: "#d9962b", fontStyle: "italic" }}>{site.hero.headlineEmphasis}</span>
+        <div style={{ display: "flex", flexDirection: "column", justifyContent: "space-between", width: 640 }}>
+          <svg width={330} height={45} viewBox={LOGO_HORIZONTAL.viewBox}>
+            {SYMBOL.blocks.map((b) => (
+              <rect key={`${b.x}-${b.y}`} x={b.x} y={b.y} width={b.size} height={b.size} rx={b.rx} fill={COLORS.white} />
+            ))}
+            <circle cx={SYMBOL.ball.cx} cy={SYMBOL.ball.cy} r={SYMBOL.ball.r} fill={COLORS.dallolLime} />
+            <path d={LOGO_HORIZONTAL.wordmark} fill={COLORS.white} />
+          </svg>
+          <div style={{ display: "flex", fontSize: 72, lineHeight: 1.05, letterSpacing: "-0.03em" }}>
+            {site.home.opening.headline}
+          </div>
+          <div style={{ display: "flex", fontSize: 28, color: COLORS.abaySoft }}>
+            ET Learning Hub · Kindergarten to Grade 12
+          </div>
         </div>
-        <div style={{ display: "flex", fontSize: 30, color: "#a8a59e" }}>
-          Software that makes systems work better — including ET Learning Hub.
+        <div style={{ display: "flex", flex: 1, alignItems: "flex-end", justifyContent: "flex-end" }}>
+          <svg width={380} height={380} viewBox={SYMBOL.viewBox}>
+            {SYMBOL.blocks.map((b) => (
+              <rect key={`${b.x}-${b.y}`} x={b.x} y={b.y} width={b.size} height={b.size} rx={b.rx} fill={COLORS.white} />
+            ))}
+            <circle cx={SYMBOL.ball.cx} cy={SYMBOL.ball.cy} r={SYMBOL.ball.r} fill={COLORS.dallolLime} />
+          </svg>
         </div>
       </div>
     ),
-    {
-      ...size,
-      fonts: [
-        { name: "Serif", data: serif, style: "normal", weight: 400 },
-        { name: "Serif", data: serifItalic, style: "italic", weight: 400 },
-      ],
-    },
+    { ...size, fonts: [{ name: "Sora", data: sora, style: "normal", weight: 700 }] },
   );
 }

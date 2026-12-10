@@ -7,7 +7,17 @@ const nextConfig: NextConfig = {
   // Let the dev server accept HMR/asset requests when the site is opened via 127.0.0.1
   allowedDevOrigins: ["127.0.0.1"],
   async redirects() {
-    return [{ source: "/services", destination: "/products", permanent: true }];
+    // Old addresses. Temporary until launch; make them permanent then.
+    const old: [string, string][] = [
+      ["/products", "/learning-hub"],
+      ["/build", "/services"],
+      ["/company", "/about"],
+      ["/company/:slug", "/about/:slug"],
+      ["/team", "/about"],
+      ["/team/:slug([^./]+)", "/about/:slug"], // not the photos in /public/team
+      ["/hello", "/contact"],
+    ];
+    return old.map(([source, destination]) => ({ source, destination, permanent: false }));
   },
   turbopack: {
     // Pin the root to this project (a stray package-lock.json in the home folder confused auto-detection)

@@ -1,403 +1,442 @@
 @import "tailwindcss";
 
 /*
- * ── THEMES ──────────────────────────────────────────────────────────────────
- * Ink (near-black), paper (warm white) and Ethiopian gold.
- * Switched by data-theme on <html> (set before paint by the inline script in
- * layout.tsx and by <ThemeToggle/>).
- * "Ink" sections (header, heroes, footer, feature bands) use the --ink-* set.
+ * ─────────────────────────────────────────────────────────────────────────────
+ *  MDH TECHNOLOGIES — "THE CLIMB"
+ *  Every brand value lives in this file (brand guideline v2.1, pages 9–17).
+ *  Components use the Tailwind utilities generated from these tokens
+ *  (bg-blue, text-hero, rounded-card…) — never raw hex values or pixel sizes.
+ * ─────────────────────────────────────────────────────────────────────────────
  */
-:root,
-[data-theme="light"] {
-  color-scheme: light;
 
-  --brand-ink: #0b0b0c;
-  --brand-paper: #f7f5f0;
-  --brand-gold: #d9962b;
-  --brand-gold-soft: #e6a641;
+@theme {
+  /* ── Colours (p. 9) ─────────────────────────────────────────────────────── */
+  --color-*: initial;
+  --color-blue: #2438f5; /* Abay Blue — main colour */
+  --color-deep: #1827b8; /* Deep blue */
+  --color-soft: #dce1fe; /* Soft blue */
+  --color-lime: #cdfb45; /* Dallol Lime — the one thing to notice */
+  --color-simien: #1a2590; /* Simien Blue — all text on light grounds, closing sections. Never black. */
+  --color-mist: #eef1fe; /* Highland Mist — quiet grounds */
+  --color-slate: #4f587a; /* Slate text */
+  --color-white: #ffffff;
+  --color-success: #0e7a4f; /* form messages only */
+  --color-warning: #a34a05;
+  --color-error: #c42b3a;
+  --color-transparent: transparent;
+  --color-current: currentColor;
 
-  /* Page */
-  --bg: var(--brand-paper);
-  --fg: #1f1f1f;
-  --muted: #57554f;
-  --line: #d8d0c0;
-  /* Warm sand: the soft middle tone between paper and ink */
-  --surface: #ebe4d5;
-  --card: #fbfaf7;
-  --link: #1e6b57;
-  --highlight: #b57a1c;
-  --confirm: #8a5a12;
+  /* ── Type (p. 12–13) ───────────────────────────────────────────────────── */
+  --font-*: initial;
+  --font-display: var(--font-sora), Arial, sans-serif; /* headlines, buttons, big numbers */
+  --font-sans: var(--font-geist), var(--font-noto-ethiopic), Arial, sans-serif; /* reading */
+  --font-ethiopic: var(--font-noto-ethiopic), var(--font-geist), Arial, sans-serif;
 
-  /* Accent fill (buttons, markers) and the text on it */
-  --brand: var(--brand-gold);
-  --brand-hover: var(--brand-gold-soft);
-  --on-brand: var(--brand-ink);
-  --glow: rgb(217 150 43 / 0.14);
+  /* Desktop / phone sizes from p. 13, eased between 390 and 1280 px */
+  --text-hero: clamp(2.25rem, 1.2rem + 4.4vw, 4rem); /* 36 → 64 */
+  --text-hero--line-height: 1.05;
+  --text-hero--letter-spacing: -0.03em;
+  --text-heading: clamp(1.75rem, 1.2rem + 2.2vw, 2.5rem); /* 28 → 40 */
+  --text-heading--line-height: 1.1;
+  --text-heading--letter-spacing: -0.025em;
+  --text-subheading: clamp(1.25rem, 1.15rem + 0.45vw, 1.5rem); /* 20 → 24 */
+  --text-subheading--line-height: 1.25;
+  --text-subheading--letter-spacing: -0.015em;
+  --text-body: clamp(1.0625rem, 1.035rem + 0.11vw, 1.125rem); /* 17 → 18 */
+  --text-body--line-height: 1.55;
+  --text-button: 1rem; /* 16 */
+  --text-button--line-height: 1.2;
+  --text-giant: clamp(4rem, 3rem + 5vw, 8rem); /* big numbers, 64 → 128 */
+  --text-giant--line-height: 1;
+  --text-giant--letter-spacing: -0.04em;
+  --text-small: 0.875rem; /* 14 */
+  --text-small--line-height: 1.45;
 
-  /* Ink sections (heroes, story band, CTA, footer) — near-black in both themes,
-     so the light theme alternates paper and ink instead of being all white */
-  --ink-bg: var(--brand-ink);
-  --ink-fg: #f2efe8;
-  --ink-muted: #a8a59e;
-  --ink-line: #2a2a2b;
-  --ink-surface: #151516;
-  --ink-highlight: var(--brand-gold);
-  --ink-link: var(--brand-gold);
-  --ink-glow: rgb(217 150 43 / 0.18);
+  /* ── Corners: about a fifth of the block (p. 15) ───────────────────────── */
+  --radius-*: initial;
+  --radius-button: 12px;
+  --radius-card: 24px;
+  --radius-block: 44px;
+  --radius-full: 9999px;
 
-  --selection-bg: var(--brand-gold);
-  --selection-fg: var(--brand-ink);
-}
+  /* ── Layout (p. 15): 12 columns, 1200 px, 24 px gaps; space in steps of 8 */
+  --container-page: 1200px;
+  --breakpoint-wide: 1440px;
 
-[data-theme="dark"] {
-  color-scheme: dark;
+  /* ── Motion (p. 17): the ball hops, 0.4 s, never slides ───────────────── */
+  --ease-hop-up: cubic-bezier(0.2, 0.6, 0.35, 1);
+  --ease-hop-down: cubic-bezier(0.55, 0, 0.8, 0.4);
+  --ease-settle: cubic-bezier(0.22, 1, 0.36, 1);
 
-  --bg: #131312;
-  --fg: #ece9e2;
-  --muted: #a3a09a;
-  --line: #2c2b29;
-  --surface: #1b1a19;
-  --card: #181716;
-  --link: #6fbfa6;
-  --highlight: var(--brand-gold);
-  --confirm: var(--brand-gold);
-  --glow: rgb(217 150 43 / 0.12);
-
-  --ink-bg: var(--brand-ink);
-  --ink-fg: #f2efe8;
-  --ink-muted: #a8a59e;
-  --ink-line: #2a2a2b;
-  --ink-surface: #151516;
-  --ink-highlight: var(--brand-gold);
-  --ink-link: var(--brand-gold);
-  --ink-glow: rgb(217 150 43 / 0.18);
+  /* ── Shadows: always blue, Simien Blue at 10–18 % ──────────────────────── */
+  --shadow-*: initial;
+  --shadow-soft: 0 8px 24px rgb(26 37 144 / 0.12);
+  --shadow-lift: 0 16px 40px rgb(26 37 144 / 0.18);
 }
 
 :root {
-  --gutter: 1.25rem;
-  --header-h: 5.25rem;
+  --hop: 0.4s;
+  /* Phone: one column, 20 px margins (p. 15) */
+  --gutter: 20px;
+  --header-h: 64px;
+  /* The dock floats at the bottom; pages keep this much room free under their content */
+  --dock-h: 76px;
+  --dock-room: calc(var(--dock-h) + 32px);
 }
 
 @media (min-width: 768px) {
   :root {
-    --gutter: 2.5rem;
-    --header-h: 6.5rem;
+    --gutter: 32px;
+    --header-h: 80px;
   }
 }
 
-@media (min-width: 1440px) {
+@media (min-width: 1280px) {
   :root {
-    --gutter: 4rem;
+    --gutter: 40px;
   }
 }
 
+/*
+ * ── Grounds ──────────────────────────────────────────────────────────────────
+ * One theme, no black. The page climbs from blue, through white and mist, to Simien Blue.
+ * Every full-width section declares its ground; text roles follow it, using
+ * only the safe text pairs on p. 11.
+ */
 @theme inline {
   --color-bg: var(--bg);
   --color-fg: var(--fg);
   --color-muted: var(--muted);
   --color-line: var(--line);
-  --color-surface: var(--surface);
-  --color-card: var(--card);
-  --color-accent: var(--link);
-  --color-highlight: var(--highlight);
-  --color-ink: var(--ink-bg);
-  --color-ink-fg: var(--ink-fg);
-  --color-ink-muted: var(--ink-muted);
-  --color-ink-line: var(--ink-line);
-  --color-brand: var(--brand);
-  --color-brand-hover: var(--brand-hover);
-  --color-on-brand: var(--on-brand);
-
-  --font-sans: var(--font-inter), var(--font-ethiopic-sans), ui-sans-serif, system-ui, sans-serif;
-  --font-serif: var(--font-instrument), var(--font-ethiopic-serif), Georgia, serif;
-  --font-ethiopic: var(--font-ethiopic-serif), var(--font-ethiopic-sans), serif;
-
-  --breakpoint-wide: 1440px;
+  --color-accent: var(--accent);
 }
 
+:root,
+.ground-white {
+  --bg: var(--color-white);
+  --fg: var(--color-simien);
+  --muted: var(--color-slate); /* 7.1 : 1 on white */
+  --line: var(--color-soft);
+  --accent: var(--color-blue); /* blue on white 7.1 : 1 */
+  --focus: var(--color-blue);
+}
+
+.ground-mist {
+  --bg: var(--color-mist);
+  --fg: var(--color-simien); /* 10.9 : 1 */
+  --muted: var(--color-slate);
+  --line: var(--color-soft);
+  --accent: var(--color-blue);
+  --focus: var(--color-blue);
+}
+
+.ground-blue {
+  --bg: var(--color-blue);
+  --fg: var(--color-white); /* 7.1 : 1 */
+  --muted: var(--color-soft); /* 5.5 : 1 */
+  --line: var(--color-deep);
+  --accent: var(--color-white);
+  --focus: var(--color-white);
+}
+
+.ground-simien {
+  --bg: var(--color-simien);
+  --fg: var(--color-white); /* 12.3 : 1 */
+  --muted: var(--color-soft);
+  --line: var(--color-slate);
+  --accent: var(--color-white);
+  --focus: var(--color-white);
+}
+
+.ground-white,
+.ground-mist,
+.ground-blue,
+.ground-simien {
+  background-color: var(--bg);
+  color: var(--fg);
+}
+
+@layer base {
 /* ── Base ──────────────────────────────────────────────────────────────── */
 
 html {
   -webkit-text-size-adjust: 100%;
-  scroll-padding-top: var(--header-h);
+  scroll-padding-top: calc(var(--header-h) + 16px);
+  scroll-behavior: smooth;
 }
 
 body {
-  background: var(--bg);
-  color: var(--fg);
+  background: var(--color-white);
+  color: var(--color-simien);
   font-family: var(--font-sans);
-  font-feature-settings: "ss01", "cv11";
+  font-size: var(--text-body);
+  line-height: var(--text-body--line-height);
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
 }
 
+h1,
+h2,
+h3 {
+  font-family: var(--font-display);
+  font-weight: 700;
+  text-wrap: balance;
+}
+
+/* Ethiopic text: set 10% larger, with more line space (p. 12) */
+:lang(am) {
+  font-family: var(--font-ethiopic);
+  font-size: 1.1em;
+  line-height: 1.7;
+}
+
 ::selection {
-  background: var(--selection-bg);
-  color: var(--selection-fg);
+  background: var(--color-soft);
+  color: var(--color-simien);
 }
 
 :focus-visible {
-  outline: 2px solid var(--brand);
+  outline: 3px solid var(--focus);
   outline-offset: 3px;
-  border-radius: 2px;
+  border-radius: var(--radius-button);
+}
 }
 
-/* An "ink" section: a near-black band in both themes.
-   A "band" section is ink in dark mode but plain paper in light mode. With the
-   warm-sand --surface sections in between, the light theme steps
-   paper → sand → ink instead of being all one shade. */
-.ink,
-[data-theme="dark"] .band {
-  background: var(--ink-bg);
-  color: var(--ink-fg);
-  --fg: var(--ink-fg);
-  --muted: var(--ink-muted);
-  --line: var(--ink-line);
-  --surface: var(--ink-surface);
-  --card: var(--ink-surface);
-  --link: var(--ink-link);
-  --highlight: var(--ink-highlight);
-  --confirm: var(--ink-highlight);
-  --brand: var(--brand-gold);
-  --brand-hover: var(--brand-gold-soft);
-  --on-brand: var(--brand-ink);
-  --glow: var(--ink-glow);
-}
-
-:root:not([data-theme="dark"]) .band {
-  background: var(--bg);
-  color: var(--fg);
-  /* ink-* utilities inside a band read as the light palette here */
-  --ink-fg: var(--fg);
-  --ink-muted: var(--muted);
-  --ink-line: var(--line);
-  --ink-surface: var(--card);
-  --ink-highlight: var(--highlight);
-  --ink-link: var(--link);
-}
-
-/* Smooth colour change when the theme is toggled */
-html.theme-anim,
-html.theme-anim *,
-html.theme-anim *::before,
-html.theme-anim *::after {
-  transition:
-    background-color 0.35s ease,
-    border-color 0.35s ease,
-    color 0.35s ease,
-    fill 0.35s ease !important;
-}
-
+@layer components {
 .wrap {
   width: 100%;
-  max-width: 1440px;
+  max-width: calc(var(--container-page) + 2 * var(--gutter));
   margin-inline: auto;
   padding-inline: var(--gutter);
 }
-
-/* Display type */
-.display {
-  font-family: var(--font-serif);
-  font-weight: 400;
-  letter-spacing: -0.02em;
-  line-height: 0.98;
 }
 
-.eyebrow {
-  font-size: 0.75rem;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  color: var(--muted);
+@layer components {
+/* ── Buttons (p. 13: Sora SemiBold 16, 12 px corners) ──────────────────── */
+
+.btn {
+  display: inline-flex;
+  min-height: 48px;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding-inline: 24px;
+  border-radius: var(--radius-button);
+  font-family: var(--font-display);
+  font-size: var(--text-button);
+  font-weight: 600;
+  line-height: var(--text-button--line-height);
+  letter-spacing: -0.01em;
+  transition: transform 0.2s var(--ease-settle);
+}
+.btn:active {
+  transform: translateY(1px);
+}
+/* White button — blue text (7.1 : 1) */
+.btn-white {
+  background: var(--color-white);
+  color: var(--color-blue);
+}
+/* Deep-blue button — white text */
+.btn-deep {
+  background: var(--color-deep);
+  color: var(--color-white);
+}
+/* Blue button — main button on light grounds */
+.btn-blue {
+  background: var(--color-blue);
+  color: var(--color-white);
+}
+@media (hover: hover) {
+  .btn:hover {
+    transform: translateY(-2px);
+  }
 }
 
-/* Underline-on-hover text link */
-.u-link {
-  background-image: linear-gradient(currentColor, currentColor);
-  background-size: 0% 1px;
-  background-position: 0 100%;
-  background-repeat: no-repeat;
-  transition: background-size 0.35s ease;
+/* Text link with an underline that is always there (not colour alone) */
+.link {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
 }
-.u-link:hover,
-.u-link:focus-visible {
-  background-size: 100% 1px;
+.link:hover {
+  text-decoration-thickness: 2px;
+}
 }
 
-/* Horizontal swipe sequence (mobile product story) */
-.snap-row {
-  scroll-snap-type: x mandatory;
-  scrollbar-width: none;
-  -webkit-overflow-scrolling: touch;
+/* ── The ball (p. 17): land → hop → rest → arrive. Once, never loops. ──── */
+
+/*
+ * The hero ball lives at its final place (top of the stairs) and is moved
+ * back down the steps with `translate`, in units of its own size.
+ * From the kit geometry: one block + gap = 41 units, the ball is 38 units,
+ * so one step = 41 / 38 = 107.9% of the ball.
+ */
+@keyframes climb {
+  /* 1. Land — drop onto the first block */
+  0% {
+    translate: -215.8% -60%;
+    opacity: 0;
+    animation-timing-function: var(--ease-hop-down);
+  }
+  5% {
+    opacity: 1;
+  }
+  22% {
+    translate: -215.8% 107.9%;
+  }
+  /* 3. Rest */
+  30% {
+    translate: -215.8% 107.9%;
+    animation-timing-function: var(--ease-hop-up);
+  }
+  /* 2. Hop — up one step, in an arc */
+  42% {
+    translate: -161.8% -40%;
+    animation-timing-function: var(--ease-hop-down);
+  }
+  54% {
+    translate: -107.9% 0%;
+  }
+  62% {
+    translate: -107.9% 0%;
+    animation-timing-function: var(--ease-hop-up);
+  }
+  /* Hop — across to the top step */
+  74% {
+    translate: -54% -40%;
+    animation-timing-function: var(--ease-hop-down);
+  }
+  /* 4. Arrive — rest at the top, where it is the Start button */
+  86%,
+  100% {
+    translate: 0% 0%;
+    opacity: 1;
+  }
 }
-.snap-row::-webkit-scrollbar {
-  display: none;
+
+/* A small squash on each landing (22%, 54%, 86%), round again straight after */
+@keyframes squash {
+  0%, 21%, 27%, 53%, 59%, 85%, 91%, 100% {
+    scale: 1;
+  }
+  22%, 54%, 86% {
+    scale: 1.12 0.88;
+  }
 }
-.snap-row > * {
-  scroll-snap-align: center;
+
+.ball-climb {
+  transform-origin: 50% 100%;
+  animation:
+    climb calc(var(--hop) * 4.2) linear 0.25s both,
+    squash calc(var(--hop) * 4.2) linear 0.25s both;
 }
 
 @media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .ball-climb {
+    animation: none;
+  }
   *,
   *::before,
   *::after {
     animation-duration: 0.001ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.001ms !important;
-    scroll-behavior: auto !important;
   }
 }
 
-@keyframes scroll-cue {
-  0% {
-    transform: translateY(-100%);
-  }
-  100% {
-    transform: translateY(200%);
-  }
+@layer components {
+/* Block contents scale with the block (container query units) */
+.block-box {
+  container-type: inline-size;
 }
-.scroll-cue {
-  animation: scroll-cue 2.2s cubic-bezier(0.65, 0, 0.35, 1) infinite;
+/* Short text inside a block: "x² + 1", "KG–12" */
+.block-text {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 22cqi;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  white-space: nowrap;
 }
-
-/* Hero entrance — pure CSS so the headline paints without waiting for JS */
-@keyframes rise {
-  from {
-    opacity: 0;
-    transform: translateY(0.35em);
-  }
-  to {
-    opacity: 1;
-    transform: none;
-  }
+/* Ethiopic letters inside a block */
+.block-glyph {
+  font-family: var(--font-ethiopic);
+  font-weight: 700;
+  font-size: 30cqi;
+  line-height: 1;
 }
-.rise {
-  animation: rise 1.1s cubic-bezier(0.22, 1, 0.36, 1) both;
+/* The word on the ball */
+.ball-text {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 24cqi;
+  line-height: 1;
+  letter-spacing: -0.02em;
 }
-/* Headline: movement only, no fade, so it counts as painted immediately (LCP) */
-.rise-move {
-  animation: rise-move 1.1s cubic-bezier(0.22, 1, 0.36, 1) both;
+/* Rounded corners in the symbol's own proportion (rx 8 on a 38 block) */
+.block-corners {
+  border-radius: 21.05%;
 }
-@keyframes rise-move {
-  from {
-    transform: translateY(0.25em);
-  }
-  to {
-    transform: none;
-  }
-}
-.rise-1 {
-  animation-delay: 0.12s;
-}
-.rise-2 {
-  animation-delay: 0.3s;
-}
-.rise-3 {
-  animation-delay: 0.5s;
 }
 
-
-/* Theme toggle: show the icon/label for the current theme only */
-[data-theme="dark"] .theme-icon-light,
-[data-theme="dark"] .theme-label-light,
-:root:not([data-theme="dark"]) .theme-icon-dark,
-:root:not([data-theme="dark"]) .theme-label-dark {
+/*
+ * ── The scene: 3D or the flat stair, chosen in <head> before the first paint ──
+ * html[data-scene="3d"]  → the still cube, then the canvas drawn exactly over it
+ * anything else (flat, or no JavaScript) → the finished flat stair
+ */
+html[data-scene="3d"] .scene-flat {
   display: none;
 }
-
-/* ── Interaction layer ─────────────────────────────────────────────────── */
-
-/* Cursor spotlight: a soft glow that follows the pointer (see Interactions.tsx) */
-[data-spotlight] {
-  position: relative;
-  isolation: isolate;
+html:not([data-scene="3d"]) .scene-still {
+  display: none;
 }
-[data-spotlight]::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  border-radius: inherit;
-  pointer-events: none;
+.scene-still {
+  transition: opacity 0.3s var(--ease-settle);
+}
+html[data-scene-live] .scene-still {
   opacity: 0;
-  transition: opacity 0.4s ease;
-  background: radial-gradient(
-    420px circle at var(--mx, 50%) var(--my, 50%),
-    var(--glow),
-    transparent 65%
-  );
-}
-[data-spotlight]:hover::before {
-  opacity: 1;
-}
-/* Large ambient variant for heroes: always on, drifts with the pointer */
-[data-spotlight="hero"]::before {
-  opacity: 1;
-  transition: background-position 0.2s linear;
-  background: radial-gradient(
-    760px circle at var(--mx, 78%) var(--my, 22%),
-    var(--glow),
-    transparent 62%
-  );
 }
 
-/* 3D tilt toward the pointer (phone mockups) */
-[data-tilt] {
-  transform: perspective(1000px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
-  transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
-  will-change: transform;
+/* Home opening on short phones: smaller words, so at least two thirds of the cube shows above the dock */
+@media (max-width: 767px) and (max-height: 760px) {
+  .opening-title {
+    font-size: 1.875rem; /* 30 */
+  }
+  .opening-body {
+    font-size: 0.9375rem; /* 15 */
+    line-height: 1.5;
+  }
 }
 
-/* Shine sweep across gold buttons */
-.btn-shine {
-  position: relative;
-  overflow: hidden;
-  isolation: isolate;
+/* The lesson's big block splits into three small ones */
+@keyframes lesson-split {
+  from {
+    opacity: 0;
+    transform: translateY(-40%) scale(1.5);
+  }
 }
-.btn-shine::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  background: linear-gradient(110deg, transparent 30%, rgb(255 255 255 / 0.45) 50%, transparent 70%);
-  transform: translateX(-120%);
-  transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
-}
-.btn-shine:hover::after,
-.btn-shine:focus-visible::after {
-  transform: translateX(120%);
+.lesson-split {
+  transform-origin: 50% 100%;
+  animation: lesson-split 0.45s var(--ease-settle) both;
 }
 
 
-/* Lift for cards that sit in a grid */
-.lift {
-  transition:
-    transform 0.5s cubic-bezier(0.22, 1, 0.36, 1),
-    border-color 0.4s ease,
-    box-shadow 0.5s ease;
+/* Build: the chosen icon pops in */
+@keyframes need-pop {
+  from {
+    opacity: 0;
+    transform: scale(0.6) translateY(12%);
+  }
 }
-.lift:hover {
-  transform: translateY(-4px);
-  border-color: color-mix(in srgb, var(--brand) 55%, var(--line));
-  box-shadow: 0 24px 48px -32px rgb(0 0 0 / 0.35);
+.need-pop {
+  animation: need-pop 0.4s var(--ease-settle) both;
 }
-
-/* FAQ: animate <details> open/close where supported (falls back to instant) */
-:root {
-  interpolate-size: allow-keywords;
-}
-details.faq::details-content {
-  block-size: 0;
-  overflow: clip;
-  transition:
-    block-size 0.45s cubic-bezier(0.22, 1, 0.36, 1),
-    content-visibility 0.45s allow-discrete;
-}
-details.faq[open]::details-content {
-  block-size: auto;
-}
-details.faq summary {
-  transition: color 0.3s ease;
-}
-details.faq summary:hover {
-  color: var(--highlight);
+@media (prefers-reduced-motion: reduce) {
+  .need-pop {
+    animation: none;
+  }
 }
